@@ -118,3 +118,14 @@ vim.api.nvim_create_autocmd("CursorHold", {
     })
   end,
 })
+
+
+
+-- loading vimscripts below
+local vimscrips_dir = vim.fn.stdpath("config") .. "/vimscripts"
+
+for index, file in ipairs(vim.fn.glob(vimscrips_dir .. "/*.vim", false, true)) do
+    vim.cmd.source(file)
+end
+
+
