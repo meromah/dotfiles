@@ -4,6 +4,18 @@ require("core.plugin_config.dirload")
 
 vim.opt.termguicolors = true
 
+-- Heavy box-drawing characters for split borders so the divider between
+-- windows has some weight (its color is set in apply_custom_highlights below).
+vim.opt.fillchars:append({
+  vert = "┃",
+  horiz = "━",
+  horizup = "┻",
+  horizdown = "┳",
+  vertleft = "┫",
+  vertright = "┣",
+  verthoriz = "╋",
+})
+
 local function apply_custom_highlights()
   vim.api.nvim_set_hl(0, "CursorLine", { bg = "#2e3a4a" })
 
@@ -43,6 +55,17 @@ local function apply_custom_highlights()
     hl.fg = fg
     vim.api.nvim_set_hl(0, name, hl)
   end
+
+  -- The line dividing side-by-side splits. tokyonight draws WinSeparator with
+  -- fg #1b1d2b -- *darker* than the #222436 editor background -- so the split
+  -- between :vsplit windows all but disappears. Give it a visible blue-grey
+  -- from the same palette (paired with the heavy box-drawing chars set in
+  -- fillchars above).
+  -- Contrast ladder against #222436 if this needs dialing:
+  --   #565f89 2.5:1 | #737aa2 3.7:1 | #828bb8 4.6:1 | #949dc4 5.7:1
+  local sep_hl = vim.api.nvim_get_hl(0, { name = "WinSeparator", link = false })
+  sep_hl.fg = "#737aa2"
+  vim.api.nvim_set_hl(0, "WinSeparator", sep_hl)
 
   -- undercurl (curly underline) relies on extended terminal escape codes that
   -- aren't reliably supported through every terminal/multiplexer chain; plain
