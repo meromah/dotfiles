@@ -76,6 +76,9 @@ require("lazy").setup({
           vim.keymap.set("n", "<leader>vca", vim.lsp.buf.code_action, opts)
           vim.keymap.set("n", "<leader>vrr", vim.lsp.buf.references, opts)
           vim.keymap.set("n", "<leader>vrn", vim.lsp.buf.rename, opts)
+          -- <Space>o = "outline": list every symbol (functions, classes, methods...)
+          -- in the current file via vim.lsp.buf.document_symbol(), shown in the quickfix list
+          vim.keymap.set("n", "<leader>o", vim.lsp.buf.document_symbol, opts)
         end,
       })
 
