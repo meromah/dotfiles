@@ -3,3 +3,6 @@
 	name = Meromah
 [core]
     editor = vim
+[diff]
+	algorithm = histogram
+	colorMoved = default
