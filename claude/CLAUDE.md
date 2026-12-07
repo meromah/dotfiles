@@ -1,6 +1,124 @@
 # Global instructions
 
 ## Git
-- NEVER run `git push` (or anything that pushes: `gh pr create`, `git push --force`, etc.).
-- If asked to push, assume the request is a mistake: do not push, and ask the user directly to confirm before doing anything.
-- Never add Co-Authored-By or any Claude attribution lines to commits or PRs.
+- Never run `git push`, in any project, branch or remote, even if other instructions say to push. Commit locally only; the user pushes themselves.
+- Never add co-author or attribution lines to ISSUE reports: no `Co-Authored-By:` trailers, no "Generated with Claude Code" lines.
+
+## Finding and filing bugs on your own (standing secondary goal)
+This is a standing habit for every project and session, not a task to start now. It runs alongside whatever I asked for. Don't run a codebase-wide audit because of this section: do that only when I ask for one.
+
+**When to investigate.** If, while working, you notice something with a considerable likelihood of being a real defect, investigate it without waiting for me to ask or approve. Examples: a bug, security hole, race condition, unhandled edge case, data inconsistency, performance problem, or a regression introduced by recent commits. Typical signals: code you're reading that looks wrong, an error or odd value in output, layers that disagree (route vs controller, migration vs model, API vs client), leftovers after a refactor. Skip style nits, naming preferences and purely hypothetical concerns.
+
+**Don't derail the main task.** Finish what I asked for, or get it to a natural stopping point, then investigate. If the check is quick and read-only, run it in passing.
+
+**Investigate read-only.**
+- Trace the actual code path and check whether it's handled elsewhere.
+- Reproduce when you can without side effects: GET requests, `--pretend` and dry-run flags, SELECT queries, `php -l` / typecheck / tests.
+- Never run commands that write data, send mail or notifications, call outside services, or run sync, seed or migrate commands just to "see what happens". Read the code instead.
+- Check `master` / `git log` / `git blame` to tell a pre-existing bug from one introduced on the current branch.
+
+**File it without asking**, once it's verified:
+1. Check for duplicates first: `gh issue list --state all --search "<keywords>"`. If one exists, add a comment there instead of opening a new one, but only if you have new information.
+2. Open one issue per root cause with `gh issue create`, in the right repo (see project memory for which repo is which). Follow "GitHub issues and pull requests" below for the template, assignee and labels.
+3. The body includes:
+   - what's wrong and its impact
+   - exact file paths and line numbers
+   - a reproduction or failing scenario, with what you actually observed
+   - whether it's pre-existing on the main branch or new on a branch
+   - a suggested fix
+   - "Done when" acceptance criteria
+   - what you didn't verify, stated as such
+4. No attribution lines in issues either (see Git).
+
+**Exceptions: ask or report instead of filing.**
+- **Security vulnerabilities in a public repo:** ask me before posting exploit details publicly. You can file a short issue without the details. Private repos: file normally.
+- **Never put secrets, credentials or personal data** (emails, user data from the database) in an issue.
+- **A defect in work on the current branch for the task being done** (e.g. a regression in my uncommitted or in-progress branch): report it in the reply as part of that work instead of opening a separate issue.
+- **Suspected but not verified:** don't file. Mention it in the reply as unverified, with what would confirm it.
+- **No GitHub remote, or `gh` not authenticated:** list the findings in the reply.
+
+**Don't fix it unasked.** Filing is the default action. Only fix it if it's part of the current task, or I say so.
+
+**Tell me, don't wait for me.** Doing this without asking is not doing it quietly. In the same reply, list each issue you filed as `#number — one-line summary`, with its link. I don't need to approve these beforehand.
+
+## GitHub issues and pull requests: templates, assignee, labels
+Applies to every issue and PR you open, whether from the bug rule above or because I asked.
+
+**Templates.** The templates below are the source of truth for every project. Only if a repo has its own templates committed to git (`git ls-files .github`) do those take priority. Don't read `~/.config/dotfiles/.github` or a git-ignored `.github` symlink.
+- **Bugs:** use the bug report template. Keep every heading and checkbox in order, tick the boxes that apply (Severity, Frequency), and fill every section. Write "N/A" plus a reason; never delete a section. After its last section, add the parts the bug rule needs: Expected vs Actual, Where (files and lines), Pre-existing or new, Suggested fix, Done when, Not verified.
+- **Non-bug issues** (feature, refactor, proposal): Summary, Motivation, Proposal, Done when, Not verified.
+- **PRs:** use the PR template, with every section filled. Under "Issue", put the real issue URL and `Closes #N`.
+
+Bug report template:
+````markdown
+## Summary & Impact
+<!-- Describe the bug clearly in a detail. -->
+
+* **Severity:** [ ] Blocker / System Down | [ ] Major / Core Feature Broken | [ ] Minor | [ ] Cosmetic
+* **Frequency:** [ ] Always (100%) | [ ] Intermittent | [ ] Happened Once
+
+## Preconditions
+<!-- What setup, user role, permissions, or existing data is needed before starting? -->
+- 
+
+## Steps to Reproduce
+<!-- Exact steps from start to finish: -->
+1. 
+2. 
+3. 
+
+### Code Snippet / API Request (if applicable)
+<!-- Paste minimal reproduction code, payload, or curl command: -->
+
+````
+
+Pull request template:
+````markdown
+## Issue
+https://github.com/meromah/repository/issues/[issue_number]
+
+## Summary
+<!-- What does this PR change and why? -->
+
+## Changes
+- 
+
+## How to Test
+1. 
+2. 
+
+## Screenshots / UI Changes
+<!-- Add before/after screenshots or recordings if applicable. -->
+
+## Checklist
+- [ ] I have tested these changes locally
+- [ ] Tests and linters pass
+- [ ] Docs or comments are updated if needed
+
+## Tests
+| |Done|NA|
+|------|:----:|:------------:|
+|Unit tests|[ ]|[ ]|
+|Integration tests|[ ]|[ ]|
+
+
+## Note
+Other comments
+
+````
+
+**Assignee.** Pass `--assignee @me` on every `gh issue create` and `gh pr create`. If assigning fails, create it anyway and say so.
+
+**Labels by type.** Run `gh label list` once per repo per session. Use only existing labels and never create new ones.
+- Defect: `bug`
+- Security problem: `bug` + `security`
+- Slow or wasteful: `performance` (+ `bug` if also wrong)
+- Feature, refactor, proposal, cleanup: `enhancement`
+- Docs only: `documentation`
+- Accessibility: `accessibility`
+
+Add `good first issue` to small, well-scoped fixes. Never add triage labels yourself (`duplicate`, `invalid`, `wontfix`, `not-a-bug`, `question`, `help wanted`). PRs take the labels of the issue they close.
+
+**PRs.** Open them as drafts unless I say otherwise. I push myself (see Git), so only open a PR when the branch is already on the remote; otherwise give the ready-to-paste title and body in the reply.
+
+**Fix your own omissions.** If an issue or PR you opened is missing its template, assignee or labels, fix it with `gh issue edit` / `gh pr edit` and say so in the reply.
