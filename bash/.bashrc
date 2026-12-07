@@ -25,6 +25,9 @@ PROMPT_COMMAND='printf "%*s\n" "$COLUMNS" "" | tr " " "-"'
 
 # opening nvim as root/sudo
 export SUDO_EDITOR='nvim'
+# Default editor for git (commit msgs, rebase), lazygit, crontab, etc. — otherwise falls back to nano
+export EDITOR='vim'
+export VISUAL='vim'
 
 sudoedit() {
     sudo -e "$1"
