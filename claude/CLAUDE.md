@@ -44,18 +44,29 @@ This is a standing habit for every project and session, not a task to start now.
 ## GitHub issues and pull requests: templates, assignee, labels
 Applies to every issue and PR you open, whether from the bug rule above or because I asked.
 
-**Templates.** The templates below are the source of truth for every project. Only if a repo has its own templates committed to git (`git ls-files .github`) do those take priority. Don't read `~/.config/dotfiles/.github` or a git-ignored `.github` symlink.
-- **Bugs:** use the bug report template. Keep every heading and checkbox in order, tick the boxes that apply (Severity, Frequency), and fill every section. Write "N/A" plus a reason; never delete a section. After its last section, add the parts the bug rule needs: Expected vs Actual, Where (files and lines), Pre-existing or new, Suggested fix, Done when, Not verified.
-- **Non-bug issues** (feature, refactor, proposal): Summary, Motivation, Proposal, Done when, Not verified.
-- **PRs:** use the PR template, with every section filled. Under "Issue", put the real issue URL and `Closes #N`.
+**Templates.** The templates below are the only copy and the source of truth for every project; there are no separate template files. Only if a repo has its own templates committed to git (`git ls-files .github`) do those take priority.
+- Keep every heading and checkbox in order, tick what applies, and fill every section. Write "N/A" plus a reason; never delete a section. Remove the `<!-- -->` hint comments once a section is filled.
+- **Bugs** → bug report template. **Features, refactors, proposals** → feature request template. **PRs** → pull request template, with the real issue number in the Issue link. Never use closing keywords (`Closes`, `Fixes`, `Resolves`) in PRs or commits: I close issues manually.
 
 Bug report template:
 ````markdown
 ## Summary & Impact
-<!-- Describe the bug clearly in a detail. -->
+<!-- Describe the bug clearly and in detail: what breaks, and for whom. -->
 
-* **Severity:** [ ] Blocker / System Down | [ ] Major / Core Feature Broken | [ ] Minor | [ ] Cosmetic
-* **Frequency:** [ ] Always (100%) | [ ] Intermittent | [ ] Happened Once
+**Severity** (tick one):
+- [ ] Blocker / System Down
+- [ ] Major / Core Feature Broken
+- [ ] Minor
+- [ ] Cosmetic
+
+**Frequency** (tick one):
+- [ ] Always (100%)
+- [ ] Intermittent
+- [ ] Happened Once
+
+## Environment
+<!-- API or client, branch / commit, browser or device, local / staging / production. -->
+- 
 
 ## Preconditions
 <!-- What setup, user role, permissions, or existing data is needed before starting? -->
@@ -69,7 +80,60 @@ Bug report template:
 
 ### Code Snippet / API Request (if applicable)
 <!-- Paste minimal reproduction code, payload, or curl command: -->
+```
 
+```
+
+## Expected Behavior
+<!-- What should happen? -->
+
+## Actual Behavior
+<!-- What happens instead? Include status codes and response bodies. -->
+
+## Logs / Error Output
+<!-- Stack trace, laravel.log excerpt, browser console. No secrets or personal data. -->
+```
+
+```
+
+## Where
+<!-- Files and line numbers involved, e.g. app/Http/Controllers/TestController.php:111 -->
+- 
+
+## Regression?
+- [ ] Pre-existing on the main branch
+- [ ] New on a branch / recent commit: <!-- branch or commit -->
+- [ ] Unknown
+
+## Suggested Fix
+<!-- Optional: what likely needs to change. -->
+
+## Done When
+- [ ] 
+
+## Not Verified
+<!-- Anything assumed but not confirmed. -->
+````
+
+Feature request template:
+````markdown
+## Summary
+<!-- What should change, in one or two sentences? -->
+
+## Motivation
+<!-- Why: the problem, the duplication, or the user need behind it. -->
+
+## Proposal
+<!-- The design: data model, endpoints, UI, affected files. -->
+
+## Migration / Rollout
+<!-- Data moves, ordering with other issues, client changes needed. Write "None" if not applicable. -->
+
+## Done When
+- [ ] 
+
+## Not Verified / Open Questions
+- 
 ````
 
 Pull request template:
@@ -87,6 +151,17 @@ https://github.com/meromah/repository/issues/[issue_number]
 1. 
 2. 
 
+## Migrations / Data / Deploy Steps
+<!-- New migrations, data moves, commands to run, env/config changes, and the order to do them in. Write "None" if not applicable. -->
+- 
+
+## API Contract / Client Impact
+<!-- Changed routes, request or response shapes, removed fields. Link the matching client issue/PR that must ship with this. Write "None" if not applicable. -->
+- 
+
+## Rollback Plan
+<!-- How to undo this if it goes wrong (migrate:rollback, revert commit, restore backup...). -->
+
 ## Screenshots / UI Changes
 <!-- Add before/after screenshots or recordings if applicable. -->
 
@@ -96,15 +171,12 @@ https://github.com/meromah/repository/issues/[issue_number]
 - [ ] Docs or comments are updated if needed
 
 ## Tests
-| |Done|NA|
-|------|:----:|:------------:|
-|Unit tests|[ ]|[ ]|
-|Integration tests|[ ]|[ ]|
-
+- [ ] Unit tests
+- [ ] Integration tests
+- [ ] N/A
 
 ## Note
 Other comments
-
 ````
 
 **Assignee.** Pass `--assignee @me` on every `gh issue create` and `gh pr create`. If assigning fails, create it anyway and say so.
@@ -117,7 +189,7 @@ Other comments
 - Docs only: `documentation`
 - Accessibility: `accessibility`
 
-Add `good first issue` to small, well-scoped fixes. Never add triage labels yourself (`duplicate`, `invalid`, `wontfix`, `not-a-bug`, `question`, `help wanted`). PRs take the labels of the issue they close.
+Add `good first issue` to small, well-scoped fixes. Never add triage labels yourself (`duplicate`, `invalid`, `wontfix`, `not-a-bug`, `question`, `help wanted`). PRs take the labels of the issue they address.
 
 **PRs.** Open them as drafts unless I say otherwise. I push myself (see Git), so only open a PR when the branch is already on the remote; otherwise give the ready-to-paste title and body in the reply.
 
