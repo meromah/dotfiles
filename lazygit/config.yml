@@ -24,3 +24,20 @@ gui:
   useHunkModeInDiffView: false
 os:
   editPreset: 'vim'
+  # Copy (e.g. <c-o> on a commit = copy hash) into tmux's paste buffer instead of xclip:
+  # stays on this server, no X display needed. Paste with <prefix> ] (or "+p in nvim).
+  copyToClipboardCmd: printf %s {{text}} | tmux load-buffer -
+git:
+  # Diff renderers — press `|` in lazygit to cycle through them.
+  # delta: bright colors, word-level highlights, syntax highlighting (~/.local/bin/delta)
+  # default: git's plain diff (fallback if delta isn't installed)
+  diffRenderers:
+    # falls back to plain colored diff (cat) if delta isn't installed, so the panel is never blank
+    # --line-numbers-right-format: default is '{np:^4}│'; trailing space instead hides the vertical bar after the new line numbers
+    # --line-numbers-left-format: default is '{nm:^4}⋮'; trailing space hides the dotted line; '>4' (right-align) + right column '<4' (left-align) puts the two numbers 1 space apart
+    # --hunk-header-style=omit: hide hunk headers (the '3:' start-line marker) entirely
+    # --line-numbers-{zero,minus,plus}-style: brighter line numbers (catppuccin mocha: text / red / green) instead of delta's dim defaults
+    - name: delta
+      command: "command -v delta >/dev/null 2>&1 && exec delta --{{colorScheme}} --paging=never --line-numbers --line-numbers-left-format='{nm:>4} ' --line-numbers-right-format='{np:<4} ' --hunk-header-style=omit --line-numbers-zero-style='#cdd6f4' --line-numbers-minus-style='#f38ba8 bold' --line-numbers-plus-style='#a6e3a1 bold' --minus-style='#ffffff #5f0000' --minus-emph-style='#ffffff bold #870000' --plus-style='#ffffff #005f00' --plus-emph-style='#ffffff bold #008700' || exec cat"
+    - type: rawGit
+      name: default
