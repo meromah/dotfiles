@@ -43,3 +43,7 @@
           // blur false
         }
     }
+
+    recent-windows {
+        off
+    }
