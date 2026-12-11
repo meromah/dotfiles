@@ -49,3 +49,6 @@ export PATH="$PATH:/home/forc/.local/bin"
 export PATH="$PATH:/opt/mongodb/bin"
 alias lg=lazygit
 alias open=xdg-open
+
+# Homebrew (Linuxbrew)
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
