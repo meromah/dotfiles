@@ -6,3 +6,6 @@
 [diff]
 	algorithm = histogram
 	colorMoved = default
+[color "diff"]
+	old = "#ffffff #5f0000"
+	new = "#ffffff #005f00"
