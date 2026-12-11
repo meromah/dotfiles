@@ -1,11 +1,14 @@
 [bar.default]
-background_opacity = 0.0
-compositor_blur = false
+background_opacity = 0.3799999915063381
 concave_edge_corners = false
 layer = "overlay"
-padding = 0
-radius = 80
-shadow = false
+margin_ends = 0
+scale = 1.1000000089406967
+thickness = 43
+widget_spacing = 19
+
+[desktop_widgets]
+enabled = false
 
 [lockscreen_widgets]
 enabled = false
@@ -58,6 +61,8 @@ show_location = false
 builtin = "Ayu"
 community_palette = "Tomorrow"
 mode = "dark"
+source = "community"
+wallpaper_scheme = "m3-content"
 
 [wallpaper.default]
 path = "color:#000000"
@@ -67,6 +72,12 @@ path = "color:#000000"
 
 [wallpaper.monitors.eDP-1]
 path = "color:#000000"
+
+[widget.launcher]
+enabled = false
+
+[widget.media]
+enabled = false
 
 [widget.network]
 font_scale = 0.66
