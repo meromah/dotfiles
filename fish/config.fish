@@ -13,8 +13,10 @@ set -g __done_notification_urgency_level low
 # Common directories for executables
 fish_add_path ~/.local/bin ~/.cargo/bin ~/Applications/depot_tools
 
+# Homebrew (Linuxbrew): node, npm, pnpm, pm2
+fish_add_path -g /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin
+
 ## ssh-agent: use the systemd user agent unless the inherited socket is alive
-# (never `set -U` it: fish_variables is synced between machines)
 set -eU SSH_AUTH_SOCK
 if not test -S "$SSH_AUTH_SOCK"
     set -l sock /run/user/(id -u)/ssh-agent.socket
