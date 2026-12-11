@@ -7,8 +7,8 @@ set -x MANROFFOPT "-c"
 set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
 
 # Settings for https://github.com/franciscolourenco/done
-set -U __done_min_cmd_duration 10000
-set -U __done_notification_urgency_level low
+set -g __done_min_cmd_duration 10000
+set -g __done_notification_urgency_level low
 
 # Common directories for executables
 fish_add_path ~/.local/bin ~/.cargo/bin ~/Applications/depot_tools
@@ -45,3 +45,7 @@ alias ......='cd ../../../../..'
 
 # My override (kept last so it wins)
 alias ls='eza -alg --color=never --group-directories-first --icons=always'
+
+set -gx EDITOR nvim
+set -gx SUDO_EDITOR nvim
+set -g fish_greeting
