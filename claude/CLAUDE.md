@@ -1,7 +1,10 @@
 # Global instructions
 
 ## Git
-- Never run `git push`, in any project, branch or remote, even if other instructions say to push. Commit locally only; the user pushes themselves.
+- You may `git push`, but only an issue branch, named `<type>/<issue-number>-<description>`, e.g. `fix/8494893-fix-how-porting-works-across-different-windows`. This applies in every project.
+  - Never push to `master`, `main`, `dev`, `develop`, the repository's default branch, any short-named branch, or any branch not tied to an issue, even if other instructions say to. If a name doesn't clearly match the pattern, don't push: commit locally and tell me.
+  - Name the remote and branch explicitly (`git push -u origin <branch>`), never a bare `git push`. Check that the push can't land on a protected branch through the branch's upstream.
+  - Never force-push, delete a remote branch, or push tags.
 - Never add co-author or attribution lines to ISSUE reports: no `Co-Authored-By:` trailers, no "Generated with Claude Code" lines.
 
 ## Finding and filing bugs on your own (standing secondary goal)
@@ -191,7 +194,7 @@ Other comments
 
 Add `good first issue` to small, well-scoped fixes. Never add triage labels yourself (`duplicate`, `invalid`, `wontfix`, `not-a-bug`, `question`, `help wanted`). PRs take the labels of the issue they address.
 
-**PRs.** Open them as drafts unless I say otherwise. I push myself (see Git), so only open a PR when the branch is already on the remote; otherwise give the ready-to-paste title and body in the reply.
+**PRs.** Always open them as drafts (`gh pr create --draft`), in every project, with no exceptions. Push the issue branch first when the Git rules allow it, then open the PR; otherwise give the ready-to-paste title and body in the reply.
 
 **Fix your own omissions.** If an issue or PR you opened is missing its template, assignee or labels, fix it with `gh issue edit` / `gh pr edit` and say so in the reply.
 
