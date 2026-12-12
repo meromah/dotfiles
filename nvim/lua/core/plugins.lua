@@ -302,7 +302,14 @@ require("lazy").setup({
         },
       })
     end,
-  }
+  },
+  {
+    "sphamba/smear-cursor.nvim",
+    event = "VeryLazy",
+    opts = {
+      smear_insert_mode = false, -- no animation while typing
+    },
+  },
 })
 
 -- NOTE: treesitter highlighting is intentionally NOT enabled (no
