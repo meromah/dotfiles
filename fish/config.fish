@@ -51,3 +51,18 @@ alias ls='eza -alg --color=never --group-directories-first --icons=always'
 set -gx EDITOR nvim
 set -gx SUDO_EDITOR nvim
 set -g fish_greeting
+
+if status is-interactive; and not set -q SHPOOL_SESSION_NAME; and not set -q TMUX; and command -q shpool
+    set -l name (shpool list 2>/dev/null | awk '$NF == "disconnected" { print $1; exit }')
+    if test -z "$name"
+        # lowest free number: t1, t2, ...
+        set -l used (shpool list 2>/dev/null | awk 'NR > 1 { print $1 }')
+        set -l n 1
+        while contains -- t$n $used
+            set n (math $n + 1)
+        end
+        set name t$n
+    end
+    # close the terminal on success; stay in this shell if attach fails
+    shpool attach $name; and exit
+end
