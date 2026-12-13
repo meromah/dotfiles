@@ -1,0 +1,34 @@
+# shpool config
+
+# Forward the whole environment
+forward_env = true
+
+# No shpool label. This also means variables are not re-imported on reattach.
+prompt_prefix = ""
+
+# shpool config
+#
+# Detach (shell keeps running):
+#   Ctrl-Space Ctrl-q        default keybinding
+#   shpool detach            run inside the session
+#   close the terminal window
+#
+# End a session for good:
+#   exit                     run inside the session
+#
+# Manage sessions:
+#   shpool list              show all sessions
+#   shpool attach <name>     open a session, creating it if needed
+#   shpool kill <name>       remove a session
+#
+# Start the background daemon by hand, if attach does not do it:
+#   shpool daemon
+#
+# To change the detach key, uncomment and edit:
+# [[keybinding]]
+# binding = "Ctrl-a d"
+# action = "detach"
+
+# Stops fish waiting ~10s for a terminal reply while a new session starts
+[env]
+fish_features = "no-query-term"
