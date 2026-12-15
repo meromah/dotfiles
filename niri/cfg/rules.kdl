@@ -55,3 +55,7 @@
     recent-windows {
         off
     }
+
+    window-rule {
+        open-floating false
+    }
