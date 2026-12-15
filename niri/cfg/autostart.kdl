@@ -1,5 +1,5 @@
 // ────────────── Startup Applications ──────────────
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
-    spawn-at-startup "noctalia"
-    spawn-at-startup "allacritty"
+    // spawn-at-startup "noctalia" // noctalia now running as user systemd service
+    spawn-at-startup "alacritty"
