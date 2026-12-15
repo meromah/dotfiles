@@ -88,20 +88,21 @@ binds {
 
 
     // ─── Workspace Switching ───
-    Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }
-    Mod+WheelScrollUp                   cooldown-ms=150 { focus-workspace-up; }
-    Mod+CTRL+WheelScrollDown            cooldown-ms=150 { move-column-to-workspace-down; }
-    Mod+CTRL+WheelScrollUp              cooldown-ms=150 { move-column-to-workspace-up; }
 
-    Mod+WheelScrollRight                { focus-column-right; }
-    Mod+WheelScrollLeft                 { focus-column-left; }
-    Mod+CTRL+WheelScrollRight           { move-column-right; }
-    Mod+CTRL+WheelScrollLeft            { move-column-left; }
+    // Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }
+    // Mod+WheelScrollUp                   cooldown-ms=150 { focus-workspace-up; }
+    // Mod+CTRL+WheelScrollDown            cooldown-ms=150 { move-column-to-workspace-down; }
+    // Mod+CTRL+WheelScrollUp              cooldown-ms=150 { move-column-to-workspace-up; }
 
-    Mod+Shift+WheelScrollDown           { focus-column-right; }
-    Mod+Shift+WheelScrollUp             { focus-column-left; }
-    Mod+CTRL+Shift+WheelScrollDown      { move-column-right; }
-    Mod+CTRL+Shift+WheelScrollUp        { move-column-left; }
+    // Mod+WheelScrollRight                { focus-column-right; }
+    // Mod+WheelScrollLeft                 { focus-column-left; }
+    // Mod+CTRL+WheelScrollRight           { move-column-right; }
+    // Mod+CTRL+WheelScrollLeft            { move-column-left; }
+
+    // Mod+Shift+WheelScrollDown           { focus-column-right; }
+    // Mod+Shift+WheelScrollUp             { focus-column-left; }
+    // Mod+CTRL+Shift+WheelScrollDown      { move-column-right; }
+    // Mod+CTRL+Shift+WheelScrollUp        { move-column-left; }
 
     Mod+1                               { focus-workspace 1; }
     Mod+2                               { focus-workspace 2; }
@@ -139,11 +140,12 @@ binds {
     // Mod+T                               { toggle-window-floating; }
     // Mod+F                               { maximize-column;}
     Mod+Shift+F                         { fullscreen-window; }
-    Mod+W                               { toggle-column-tabbed-display; }
+    // Mod+W                               { toggle-column-tabbed-display; }
     Mod+M                               { maximize-window-to-edges; }
 
     // ─── Screenshots ───
-    CTRL+Shift+1                        { screenshot; }
+    Print                               { screenshot; }
+    // CTRL+Shift+1                        { screenshot; }
     // CTRL+Shift+2                        { screenshot-screen; }
     // CTRL+Shift+3                        { screenshot-window; }
 
