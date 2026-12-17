@@ -2,9 +2,6 @@
 ## updates can't change shell behaviour). done.fish lives in conf.d/.
 
 ## Environment
-# Format man pages
-set -x MANROFFOPT "-c"
-set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
 
 # Settings for https://github.com/franciscolourenco/done
 set -g __done_min_cmd_duration 10000
