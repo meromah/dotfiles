@@ -64,3 +64,5 @@ set -g fish_greeting
 #     # close the terminal on success; stay in this shell if attach fails
 #     shpool attach $name; and exit
 # end
+
+tmux attach || tmux
