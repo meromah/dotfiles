@@ -42,6 +42,13 @@ local function apply_custom_highlights()
   comment_hl.fg = comment_fg
   vim.api.nvim_set_hl(0, "Comment", comment_hl)
 
+  -- Unused symbols (e.g. intelephense's "declared but not used" on a PHP
+  -- variable). tokyonight paints these #444a73, only ~1.8:1 against the
+  -- background. Lifted to stay readable while still dimmer than normal code.
+  -- Contrast ladder if this needs dialing:
+  --   #737aa2 3.7:1 | #828bb8 4.6:1 | #949dc4 5.7:1
+  vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", { fg = "#828bb8" })
+
   -- The filename label at the bottom of each split. tokyonight paints unfocused
   -- windows with StatusLineNC fg #3b4261 on bg #1e2030 -- only ~1.6:1, which is
   -- effectively unreadable once a split loses focus (:vsplit / telescope <C-v>,
@@ -55,6 +62,14 @@ local function apply_custom_highlights()
     hl.fg = fg
     vim.api.nvim_set_hl(0, name, hl)
   end
+
+  -- Tab names. tokyonight paints unfocused tabs with TabLine fg #3b4261 on
+  -- #1e2030 -- only ~1.7:1. Unfocused tabs get legible text on a raised chip;
+  -- the focused one gets bold white on a deeper blue. The blue is kept dark on
+  -- purpose: the per-tab window count is drawn in Title's blue (#82aaff), which
+  -- is invisible on tokyonight's own #82aaff TabLineSel background.
+  vim.api.nvim_set_hl(0, "TabLine", { fg = "#b0b9dc", bg = "#2f334d" })
+  vim.api.nvim_set_hl(0, "TabLineSel", { fg = "#ffffff", bg = "#364a82", bold = true })
 
   -- The line dividing side-by-side splits. tokyonight draws WinSeparator with
   -- fg #1b1d2b -- *darker* than the #222436 editor background -- so the split
